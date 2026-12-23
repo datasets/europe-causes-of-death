@@ -1,0 +1,525 @@
+{
+  "name": "europe-causes-of-death",
+  "title": "Causes of Death in Europe by Country",
+  "description": "Death rates in 35 European countries and the EU by cause, sex and year since 2013. Heart and circulatory disease kills people in Bulgaria at more than five times the rate in France.",
+  "keywords": [
+    "causes of death europe",
+    "heart disease deaths by country",
+    "cancer death rate europe",
+    "mortality by cause",
+    "cardiovascular mortality europe",
+    "eurostat causes of death",
+    "lung cancer death rate by country"
+  ],
+  "licenses": [
+    {
+      "name": "CC-BY-4.0",
+      "path": "https://creativecommons.org/licenses/by/4.0/",
+      "title": "DataHub's compilation and documentation only; Eurostat's figures remain under Eurostat's own reuse policy"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Eurostat, causes of death, standardised death rate (hlth_cd_asdr2)",
+      "path": "https://ec.europa.eu/eurostat/databrowser/view/hlth_cd_asdr2/default/table?lang=en"
+    }
+  ],
+  "upkeep": {
+    "mode": "living",
+    "refresh": "annual",
+    "workflow": ".github/workflows/update.yml",
+    "maxLagDays": 1300,
+    "gate": {
+      "minRows": 377,
+      "maxKeyLoss": 0,
+      "dateField": "year"
+    }
+  },
+  "status": "monitored",
+  "resources": [
+    {
+      "path": "data/main-causes.csv",
+      "name": "main-causes",
+      "title": "Death rates by country and year, main causes",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "schema": {
+        "fields": [
+          {
+            "name": "country",
+            "type": "string",
+            "description": "Country, or the European Union (its 27 members today).",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "country_code",
+            "type": "string",
+            "description": "Eurostat's code. Greece is EL.",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "year",
+            "type": "year",
+            "description": "Calendar year.",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "all_causes",
+            "type": "number",
+            "description": "All causes, Covid-19 included. Deaths per 100,000 people, adjusted for age.",
+            "constraints": {
+              "minimum": 0
+            }
+          },
+          {
+            "name": "heart_and_circulatory",
+            "type": "number",
+            "description": "Diseases of the heart and blood vessels, strokes included (ICD-10 I00 to I99). Deaths per 100,000 people, adjusted for age.",
+            "constraints": {
+              "minimum": 0
+            }
+          },
+          {
+            "name": "cancer",
+            "type": "number",
+            "description": "Malignant tumours (C00 to C97). Deaths per 100,000 people, adjusted for age.",
+            "constraints": {
+              "minimum": 0
+            }
+          },
+          {
+            "name": "breathing_and_lung",
+            "type": "number",
+            "description": "Diseases of the breathing system, such as pneumonia, flu and long-term lung disease (J00 to J99). Deaths per 100,000 people, adjusted for age.",
+            "constraints": {
+              "minimum": 0
+            }
+          },
+          {
+            "name": "dementia_and_alzheimers",
+            "type": "number",
+            "description": "Dementia (F01, F03) and Alzheimer's disease (G30), added together by DataHub. Deaths per 100,000 people, adjusted for age.",
+            "constraints": {
+              "minimum": 0
+            }
+          },
+          {
+            "name": "digestive",
+            "type": "number",
+            "description": "Diseases of the digestive system (K00 to K93). Deaths per 100,000 people, adjusted for age.",
+            "constraints": {
+              "minimum": 0
+            }
+          },
+          {
+            "name": "accidents_and_violence",
+            "type": "number",
+            "description": "External causes: accidents, suicide, assault and others (V01 to Y89). Deaths per 100,000 people, adjusted for age.",
+            "constraints": {
+              "minimum": 0
+            }
+          },
+          {
+            "name": "unknown_or_unclear",
+            "type": "number",
+            "description": "Unknown or badly defined causes (R96 to R99). Deaths per 100,000 people, adjusted for age.",
+            "constraints": {
+              "minimum": 0
+            }
+          }
+        ],
+        "primaryKey": [
+          "country",
+          "year"
+        ]
+      }
+    },
+    {
+      "path": "data/causes.csv",
+      "name": "causes",
+      "title": "Death rates by country, year, sex and cause",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "schema": {
+        "fields": [
+          {
+            "name": "country",
+            "type": "string",
+            "description": "Country, or the European Union (its 27 members today).",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "country_code",
+            "type": "string",
+            "description": "Eurostat's code. Greece is EL.",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "year",
+            "type": "year",
+            "description": "Calendar year.",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "sex",
+            "type": "string",
+            "description": "all, men or women.",
+            "constraints": {
+              "required": true,
+              "enum": [
+                "all",
+                "men",
+                "women"
+              ]
+            }
+          },
+          {
+            "name": "cause",
+            "type": "string",
+            "description": "Cause of death, in plain words.",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "part_of",
+            "type": "string",
+            "description": "The wider cause in this file that this one is part of. Blank for a main cause."
+          },
+          {
+            "name": "eurostat_code",
+            "type": "string",
+            "description": "Eurostat's code for the cause, built from ICD-10 codes. All causes is TOTAL.",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "deaths_per_100000",
+            "type": "number",
+            "description": "Deaths per 100,000 people, adjusted for age (European standard population).",
+            "constraints": {
+              "minimum": 0
+            }
+          }
+        ],
+        "primaryKey": [
+          "country",
+          "year",
+          "sex",
+          "cause"
+        ]
+      }
+    }
+  ],
+  "views": [
+    {
+      "name": "heart-deaths-by-country",
+      "title": "Heart and circulatory disease kills people in Bulgaria at more than five times the rate in France",
+      "description": "Deaths from heart and circulatory disease per 100,000 people in 2023, adjusted for age. Liechtenstein, with 40,000 people, is left out. So is Georgia, where a quarter of the death rate has no clear cause.",
+      "resources": [
+        "main-causes"
+      ],
+      "specType": "vega-lite",
+      "spec": {
+        "width": "container",
+        "height": {
+          "step": 19
+        },
+        "transform": [
+          {
+            "calculate": "isDate(datum.year) ? utcyear(datum.year) : toNumber(datum.year)",
+            "as": "y"
+          },
+          {
+            "joinaggregate": [
+              {
+                "op": "max",
+                "field": "y",
+                "as": "last"
+              }
+            ]
+          },
+          {
+            "filter": "datum.y === datum.last && datum.country !== 'Liechtenstein' && datum.country !== 'Georgia'"
+          },
+          {
+            "calculate": "toNumber(datum.heart_and_circulatory)",
+            "as": "v"
+          },
+          {
+            "calculate": "format(datum.v, '.0f')",
+            "as": "lab"
+          }
+        ],
+        "encoding": {
+          "y": {
+            "field": "country",
+            "type": "nominal",
+            "title": null,
+            "sort": {
+              "field": "v",
+              "op": "max",
+              "order": "descending"
+            },
+            "axis": {
+              "ticks": false,
+              "domain": false,
+              "labelPadding": 6,
+              "labelFontWeight": {
+                "condition": {
+                  "test": "datum.value === 'European Union'",
+                  "value": "bold"
+                },
+                "value": "normal"
+              }
+            }
+          },
+          "x": {
+            "field": "v",
+            "type": "quantitative",
+            "title": "Deaths per 100,000 people, adjusted for age",
+            "scale": {
+              "domain": [
+                0,
+                1000
+              ],
+              "nice": false
+            },
+            "axis": {
+              "tickCount": 5
+            }
+          }
+        },
+        "layer": [
+          {
+            "mark": {
+              "type": "bar"
+            },
+            "encoding": {
+              "color": {
+                "condition": [
+                  {
+                    "test": "datum.country === 'Bulgaria'",
+                    "value": "#d97706"
+                  },
+                  {
+                    "test": "datum.country === 'France'",
+                    "value": "#2563eb"
+                  },
+                  {
+                    "test": "datum.country === 'European Union'",
+                    "value": "#4b5563"
+                  }
+                ],
+                "value": "#b6bcc6"
+              },
+              "tooltip": [
+                {
+                  "field": "country",
+                  "title": "Country"
+                },
+                {
+                  "field": "v",
+                  "type": "quantitative",
+                  "title": "Deaths per 100,000",
+                  "format": ".0f"
+                }
+              ]
+            }
+          },
+          {
+            "mark": {
+              "type": "text",
+              "align": "left",
+              "dx": 4,
+              "fontSize": 12,
+              "color": "#374151"
+            },
+            "encoding": {
+              "text": {
+                "field": "lab"
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "eu-rates-over-time",
+      "title": "The EU's death rate from heart and circulatory disease fell by more than a fifth from 2013 to 2023",
+      "description": "Deaths per 100,000 people in the European Union, adjusted for age, for four main causes. Heart and circulatory disease went from 404 to 313, cancer from 261 to 233.",
+      "resources": [
+        "main-causes"
+      ],
+      "specType": "vega-lite",
+      "spec": {
+        "width": "container",
+        "height": 380,
+        "padding": {
+          "right": 210
+        },
+        "transform": [
+          {
+            "filter": "datum.country === 'European Union'"
+          },
+          {
+            "calculate": "isDate(datum.year) ? utcyear(datum.year) : toNumber(datum.year)",
+            "as": "y"
+          },
+          {
+            "fold": [
+              "heart_and_circulatory",
+              "cancer",
+              "breathing_and_lung",
+              "dementia_and_alzheimers"
+            ],
+            "as": [
+              "k",
+              "raw"
+            ]
+          },
+          {
+            "calculate": "toNumber(datum.raw)",
+            "as": "v"
+          },
+          {
+            "calculate": "datum.k === 'heart_and_circulatory' ? \"Heart and circulatory\" : datum.k === 'cancer' ? \"Cancer\" : datum.k === 'breathing_and_lung' ? \"Breathing and lung\" : datum.k === 'dementia_and_alzheimers' ? \"Dementia and Alzheimer's\" : ''",
+            "as": "cause"
+          },
+          {
+            "joinaggregate": [
+              {
+                "op": "max",
+                "field": "y",
+                "as": "last"
+              },
+              {
+                "op": "min",
+                "field": "y",
+                "as": "first"
+              }
+            ]
+          },
+          {
+            "calculate": "datum.cause + ' ' + format(datum.v, '.0f')",
+            "as": "lab"
+          },
+          {
+            "calculate": "format(datum.v, '.0f')",
+            "as": "start"
+          }
+        ],
+        "encoding": {
+          "x": {
+            "field": "y",
+            "type": "quantitative",
+            "title": null,
+            "scale": {
+              "nice": false
+            },
+            "axis": {
+              "format": "d",
+              "tickCount": 6,
+              "grid": false
+            }
+          },
+          "y": {
+            "field": "v",
+            "type": "quantitative",
+            "title": "Deaths per 100,000 people, adjusted for age",
+            "scale": {
+              "domainMin": 0
+            },
+            "axis": {
+              "tickCount": 5
+            }
+          },
+          "color": {
+            "field": "cause",
+            "type": "nominal",
+            "legend": null,
+            "scale": {
+              "domain": [
+                "Heart and circulatory",
+                "Cancer",
+                "Breathing and lung",
+                "Dementia and Alzheimer's"
+              ],
+              "range": [
+                "#d97706",
+                "#2563eb",
+                "#4b5563",
+                "#8b929d"
+              ]
+            }
+          }
+        },
+        "layer": [
+          {
+            "mark": {
+              "type": "line",
+              "strokeWidth": 2.5
+            }
+          },
+          {
+            "transform": [
+              {
+                "filter": "datum.y === datum.last"
+              }
+            ],
+            "mark": {
+              "type": "text",
+              "align": "left",
+              "dx": 7,
+              "fontSize": 13,
+              "fontWeight": "bold"
+            },
+            "encoding": {
+              "text": {
+                "field": "lab"
+              },
+              "y": {
+                "field": "v",
+                "type": "quantitative"
+              }
+            }
+          },
+          {
+            "transform": [
+              {
+                "filter": "datum.y === datum.first && (datum.k === 'heart_and_circulatory' || datum.k === 'cancer')"
+              }
+            ],
+            "mark": {
+              "type": "text",
+              "align": "left",
+              "dy": -10,
+              "fontSize": 13,
+              "fontWeight": "bold"
+            },
+            "encoding": {
+              "text": {
+                "field": "start"
+              }
+            }
+          }
+        ]
+      }
+    }
+  ]
+}
